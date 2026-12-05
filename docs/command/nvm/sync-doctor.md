@@ -61,6 +61,22 @@ nvm doctor --json
 nvm doctor --auto-deadlines
 ```
 
+## Relax deadlines for one command
+
+Slow networks can hit **NVM4501** before doctor runs. For a single install or env check, raise budgets without changing saved settings:
+
+```powershell
+nvm install 24 --relax-deadlines
+nvm install 24 --relax-deadlines 15000
+nvm env --relax-deadlines
+```
+
+- Bare `--relax-deadlines` triples every configured budget for that command.
+- A positive millisecond value sets catalog, mirror, and reachability to that budget. Download rises to the same value when it is lower.
+- `--timeout-catalog-ms`, `--timeout-catalog-mirror-ms`, `--timeout-reachability-ms`, and `--timeout-download-ms` replace one step for that command.
+
+See [nvm install — Network deadlines](./install/#network-deadlines).
+
 ## Automatic network deadlines
 
 `nvm doctor --auto-deadlines` measures how long your download sources actually take, then writes deadlines into your settings from the **slowest** successful sample.
