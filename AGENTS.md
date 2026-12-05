@@ -152,16 +152,25 @@ After adding anchors, run `npm run build` and fix any broken-anchor warnings.
 
 ### 8. Internal links and slugs
 
-Most links: keep the **same relative paths** as English (`../features/modes`, `./installers#community-build`).
+**Cross-section links:** use site-absolute paths with a leading `/` (never `../` across sections):
 
-**Exception:** pages with custom `slug` in frontmatter sit shallower in the URL tree than their folder path. Use one fewer `../` when linking **out** from these pages:
+- Good: `[Operating Modes](/features/modes#shim-mode-default)`
+- Bad: `[Operating Modes](../features/modes#shim-mode-default)` — breaks when the current URL ends with `/` (example: `/troubleshooting/general/` + `../command/...` → `/troubleshooting/command/...`)
 
-| File path | `slug` | Link to `install/enterprise/intune` |
-|-----------|--------|-------------------------------------|
-| `cfg/enterprise/ad.md` | `/cfg/ad` | `../install/enterprise/intune` (not `../../…`) |
-| `cfg/enterprise/registry.md` | `/cfg/registry` | `../features/mirrors` (not `../../…`) |
+Same-folder links may use `./page` or `./page#anchor`.
 
-`onBrokenLinks: 'throw'` catches wrong depth in RU builds.
+**Custom slugs:** link to the slug URL, not the folder path:
+
+| File path | `slug` | Link as |
+|-----------|--------|---------|
+| `cfg/enterprise/ad.md` | `/cfg/ad` | `/cfg/ad` |
+| `cfg/enterprise/registry.md` | `/cfg/registry` | `/cfg/registry` |
+
+Add `\{#anchor\}` on headings other pages target. `onBrokenLinks: 'throw'` — run `npm run build` after link edits.
+
+### 8b. STE100 voice (human docs / FAQ)
+
+Imperative, short sentences. Ban Prefer / Consider / Feel free / Simply / Just / “you may want to”. State the command. See workspace rule `documentation.mdc`.
 
 ### 9. Redirect
 
