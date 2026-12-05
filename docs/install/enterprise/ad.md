@@ -154,7 +154,7 @@ The MSI does not write the organization access token or private key.
       -JwksCoseUrl "https://assets.nvm-windows.com/nvm-jwks.cose"
     ```
 
-    See the [license secret notes](../../cfg/enterprise/registry.md).
+    See the [license secret notes](../../cfg/registry).
   </TabItem>
   <TabItem value="governance" label="Governance">
     The Governance pack includes `Set-NvmWindowsLicensing.ps1`.
@@ -181,7 +181,7 @@ The MSI does not write the organization access token or private key.
       -JwksCoseUrl "https://assets.nvm-windows.com/nvm-jwks.cose"
     ```
 
-    See the [license secret notes](../../cfg/enterprise/registry.md).
+    See the [license secret notes](../../cfg/registry).
   </TabItem>
 </Tabs>
 
