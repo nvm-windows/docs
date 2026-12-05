@@ -84,15 +84,15 @@ Installed Node.js v24.1.0
 - If [`local_install_only`](../../../cfg/registry#available-registry-keys) is enabled, installs are restricted to local sources.
 - Auto-install module list ([`auto_installed_modules`](../../../cfg/core#downloads-and-mirrors)) is applied during install.
 
-## Network deadlines
+## Network deadlines \{#network-deadlines\}
 
-Catalog lookup, mirror attempts, reachability checks, and downloads each have a millisecond budget. The default catalog budget is **3000 ms**. A slow or distant mirror can fail with `context deadline exceeded` or `budget 3s` (**NVM4501**) even when the mirror URL is valid.
+Catalog lookup, mirror attempts, reachability checks, and downloads each have a millisecond budget. The default catalog budget is **3000 ms**. A slow or distant mirror fails with `context deadline exceeded` or `budget 3s` (**NVM4501**) even when the mirror URL is valid.
 
 For one command:
 
 1. Retry with `--relax-deadlines` (triples every budget for that run).
 2. Or pass an explicit budget, for example `--relax-deadlines 15000` or `--timeout-catalog-ms 10000`.
-3. For a lasting change, run [`nvm doctor --auto-deadlines`](../sync-doctor#automatic-network-deadlines).
+3. For a lasting change, run [`nvm doctor --auto-deadlines`](/command/nvm/sync-doctor#automatic-network-deadlines).
 
 Per-step `--timeout-*-ms` flags replace only that step and win over `--relax-deadlines` for the same step.
 

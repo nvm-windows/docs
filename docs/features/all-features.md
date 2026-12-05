@@ -75,7 +75,7 @@ See [What's new in v2](./newv2) for a shorter v2 summary.
 | [Local Installations](./local-installations) | `local_dir` is the archive source. `local_install_only` never falls back to the network. |
 | [Air-gapped](../guide/air-gapped-installations) | `air_gapped` skips live JWKS, uses offline COSE, and prefers cached Authenticode. Certified MSI ships a build-time `malware.db` seed; live feed wins when reachable. Skip scans only when no trusted db exists. |
 | [Download Mirrors](./mirrors) | Ordered Node.js mirrors and npm registry URLs. The first successful response wins. |
-| Network deadlines | Catalog, mirror, reachability, and download budgets (catalog default 3000 ms). `--relax-deadlines` and `--timeout-*-ms` override them for one command. [`nvm doctor --auto-deadlines`](../command/nvm/sync-doctor#automatic-network-deadlines) measures and saves them. See [nvm install](../command/nvm/install/#network-deadlines). |
+| Network deadlines | Catalog, mirror, reachability, and download budgets (catalog default 3000 ms). `--relax-deadlines` and `--timeout-*-ms` override them for one command. [`nvm doctor --auto-deadlines`](/command/nvm/sync-doctor#automatic-network-deadlines) measures and saves them. See [nvm install](/command/nvm/install#network-deadlines). |
 
 ## Security
 
