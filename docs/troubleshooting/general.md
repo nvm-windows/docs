@@ -16,6 +16,7 @@ sidebar_position: 1
 | Link mode fails to activate | Link/junction privilege or path issue | `nvm use link`; `nvm env` | Switch to shim (`nvm use shim`) or grant required link privileges |
 | Cache grows too large | Long-lived cache retention | `nvm cache list`; `nvm list cached` | `nvm cache remove version ...`; `nvm cache remove all` |
 | Mirror unreachable warnings | Network/proxy/mirror issue | `nvm env` mirror reachability section | Set mirrors/proxy with `nvm config set node_mirror=... npm_mirror=... proxy=...` |
+| `context deadline exceeded` / `budget 3s` on `nvm install` | Catalog or mirror fetch used up its network deadline (**NVM4501**) | Error text names the budget; `nvm env` mirror section | Retry with `nvm install <version> --relax-deadlines`. Or set a lasting budget with `nvm doctor --auto-deadlines`. See [nvm install](../command/nvm/install/#network-deadlines). |
 | Alias command rejected | Reserved alias name used | `nvm alias list` | Choose non-reserved alias (`legacy`, `stable24`, etc.) |
 | `package.json not found` with `nvm pin --file=package.json` | Command run in wrong directory | `dir package.json` | Run command in project root or use `.nvmrc` target |
 

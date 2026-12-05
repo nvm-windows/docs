@@ -22,6 +22,11 @@ This command takes no arguments.
 | Flag | Short | Description |
 |------|-------|-------------|
 | `--json` | | Full diagnostic report as JSON. |
+| `--relax-deadlines` | | Raise network deadlines for this command (for example when measuring slow mirrors). Omit a value to triple the configured budgets, or pass milliseconds. |
+| `--timeout-catalog-ms` | | Set the catalog fetch deadline for this command, in milliseconds. |
+| `--timeout-catalog-mirror-ms` | | Set the per-mirror catalog deadline for this command, in milliseconds. |
+| `--timeout-reachability-ms` | | Set the reachability check deadline for this command, in milliseconds. |
+| `--timeout-download-ms` | | Set the download deadline for this command, in milliseconds. |
 
 ## Report sections
 
