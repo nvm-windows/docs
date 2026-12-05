@@ -52,7 +52,7 @@ nvm install 26.13.0
 
 If `VersionBlockList` contains `ALPHA`, an install of an alpha (including one reached via legacy `latest`) is still denied locally (**NVM4411**).
 
-See [Version Firewall + Author Mirror](../features/author-mirror) and [Registry Policy Reference](../cfg/enterprise/registry).
+See [Version Firewall + Author Mirror](../features/author-mirror) and [Registry Policy Reference](../cfg/registry).
 
 ## SIEM
 
@@ -67,4 +67,4 @@ See [SIEM Integration](./siem).
 
 - [Version Resolution](./version-resolution) — `latest` vs `alpha`
 - [Upgrading from v1](./upgrade-from-v1)
-- [Registry Policy Reference](../cfg/enterprise/registry)
+- [Registry Policy Reference](../cfg/registry)
