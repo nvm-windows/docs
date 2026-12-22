@@ -38,7 +38,7 @@ First reported: [#1390](https://github.com/nvm-windows/nvm/issues/1390). Related
 
 ### Setup shows NVM4105, NVM4106, NVM4107, or rolls back after install.
 
-These codes mark installer timeouts or failed steps. Read the dialog text and the setup log path. Submit a redacted report from that window when offered. See [Error Codes](./error-codes) (NVM41xx) and [Installers](/install/installers).
+These codes mark installer timeouts or failed steps. Read the dialog text and the setup log path. For **NVM4107**, the dialog names the last registration or signing step and any installed antivirus product. The dialog does not say that product caused the hang. Submit a redacted report from that window when offered. See [Error Codes](./error-codes) (NVM41xx), [Antivirus](./antivirus), and [Installers](/install/installers).
 
 First reported: [#1491](https://github.com/nvm-windows/nvm/issues/1491). Related: [#1566](https://github.com/nvm-windows/nvm/issues/1566), [#1572](https://github.com/nvm-windows/nvm/issues/1572), [#1582](https://github.com/nvm-windows/nvm/issues/1582).
 
