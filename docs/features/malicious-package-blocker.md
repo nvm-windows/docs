@@ -7,6 +7,7 @@ sidebar_position: 10
 # Malicious Package Blocker
 
 The Malicious Package Blocker stops an `npm`, `pnpm`, `yarn`, `vlt`, or `bun` install when a package name and version match the [OpenSSF Malicious Packages](https://github.com/ossf/malicious-packages) dataset.
+If the install spec has no version, a dist-tag, or a range, the shim resolves that spec to one registry version before the lookup.
 If you're using Bun as a package manager, malicious package checks only run when [`shim_bun`](../cfg/core#package-managers) is on.
 
 :::warning[Shim Mode Only]
@@ -30,6 +31,8 @@ An organization list hit uses `organization malware block` instead of the OpenSS
 
 ## How it works
 It looks up package names in a signed local file (`malware.db`) and blocks matches. This database is automatically updated with [notifications](./notifications). Malicious package blocking is enabled by default in both Community and Certified Builds.
+
+The lookup uses one exact version. `npm install axios` resolves `axios` to the registry version that install would use, then checks that version. A listed historical version does not block a later unlisted release. If resolve fails and the name is in `malware.db`, the install stays blocked.
 
 - A match produces a terminal error and the install command does not continue.
 - Each blocked name prints `NVM blocked <name> — <reason>. (NVM4602)`.
